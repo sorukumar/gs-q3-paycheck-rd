@@ -7,7 +7,11 @@ authors:
     given-names: Saurabh
     orcid: "https://orcid.org/0009-0004-7944-3492"
 repository-code: "https://github.com/sorukumar/gs-q3-paycheck-rd"
-url: "https://sorukumar.com/"
+url: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7880979"
+identifiers:
+  - type: url
+    value: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7880979"
+    description: "SSRN Working Paper #7880979"
 license: MIT
 version: v3.2
 date-released: 2026-12-28

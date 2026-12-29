@@ -2,8 +2,9 @@
 
 Replication package for the working paper by Saurabh Kumar (Independent Researcher, Austin, TX;
 [sorukumar.com](https://sorukumar.com); ORCID [0009-0004-7944-3492](https://orcid.org/0009-0004-7944-3492)).
-Preprint target: **SSRN** (Sports Economics / Empirical Microeconomics; JEL: `Z20; Z22; C12; C21; J24`).
-Peer-review targets: *Journal of Sports Economics* (JSE) / *Journal of Quantitative Analysis in Sports* (JQAS).
+Working Paper: **[SSRN Abstract #7880979](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7880979)** (Sports Economics / Empirical Microeconomics; JEL: `Z20; Z22; C12; C21; J24`).
+Peer-review targets: *Journal of Sports Economics* (JSE) / *Journal of Quantitative Analysis in Sports* (JQAS).  
+Interactive companion: [Tennis Analytics — The $48,000 Qualifying Match](https://sorukumar.github.io/tennis-analytics/qualifying-paycheck/).
 
 ## Key findings
 
