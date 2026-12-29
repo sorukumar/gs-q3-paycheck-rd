@@ -1,0 +1,64 @@
+{
+  "arm1_strata_funnel": {
+    "total_2006_2024_strata": 147,
+    "K_tot_eq_0": 34,
+    "K_tot_ge_1_and_k4_eq_0": 4,
+    "K_tot_ge_1_and_k4_eq_0_list": [
+      "atp_2006_AO",
+      "atp_2008_WIM",
+      "wta_2007_WIM",
+      "wta_2008_USO"
+    ],
+    "K_tot_ge_4_and_k4_eq_4": 17,
+    "K_tot_ge_4_and_k4_1to3_dropped_from_pure": 12,
+    "K_tot_ge_4_and_k4_1to3_list": [
+      "atp_2008_RG",
+      "atp_2014_WIM",
+      "atp_2016_RG",
+      "atp_2021_AO",
+      "atp_2022_RG",
+      "atp_2023_RG",
+      "atp_2023_WIM",
+      "wta_2021_USO",
+      "wta_2021_WIM",
+      "wta_2023_RG",
+      "wta_2024_RG",
+      "wta_2024_WIM"
+    ],
+    "pure_all_K1to3_k4_1to3": 80,
+    "pure_clean_ex_covid_wim22": 66,
+    "all_k4_1to3_v1_def": 92
+  },
+  "slot_uniformity_chi2": {
+    "chi2": 1.815,
+    "df": 3,
+    "p_value": 0.6117
+  },
+  "slot_uniformity_by_era": {
+    "2006_2017": {
+      "n_strata": 53,
+      "rates_pct": {
+        "slot_1": 41.5,
+        "slot_2": 30.2,
+        "slot_3": 32.1,
+        "slot_4": 37.7
+      },
+      "chi2": 1.88,
+      "p_value": 0.598
+    },
+    "2018_2024": {
+      "n_strata": 27,
+      "rates_pct": {
+        "slot_1": 51.9,
+        "slot_2": 48.1,
+        "slot_3": 44.4,
+        "slot_4": 48.1
+      },
+      "chi2": 0.3,
+      "p_value": 0.961
+    }
+  },
+  "ll_at_slot_ge5_total": 58,
+  "ll_at_slot_ge5_when_K_le_2": 5,
+  "ll_slot_ge5_max_slot": 16
+}

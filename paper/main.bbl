@@ -1,0 +1,186 @@
+\begin{thebibliography}{24}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[{ATP Tour}(2024)]{atp2024rulebook}
+{ATP Tour}.
+\newblock 2024 {ATP} official rulebook.
+\newblock Association of Tennis Professionals, Section~IX (Rankings), 2024.
+
+\bibitem[Cameron et~al.(2008)Cameron, Gelbach, and
+  Miller]{cameron2008bootstrap}
+A.~Colin Cameron, Jonah~B. Gelbach, and Douglas~L. Miller.
+\newblock Bootstrap-based improvements for inference with clustered errors.
+\newblock \emph{The Review of Economics and Statistics}, 90\penalty0
+  (3):\penalty0 414--427, 2008.
+\newblock \doi{10.1162/rest.90.3.414}.
+
+\bibitem[{Creative Commons}(2013)]{ccbyncsa4}
+{Creative Commons}.
+\newblock Attribution-noncommercial-sharealike 4.0 international (cc by-nc-sa
+  4.0), 2013.
+\newblock URL \url{https://creativecommons.org/licenses/by-nc-sa/4.0/}.
+
+\bibitem[Dai et~al.(2018)Dai, Dietvorst, Tuckfield, Milkman, and
+  Schweitzer]{dai2018quitting}
+Hengchen Dai, Berkeley~J. Dietvorst, Bradford Tuckfield, Katherine~L. Milkman,
+  and Maurice~E. Schweitzer.
+\newblock Quitting when the going gets tough: A downside of high performance
+  expectations.
+\newblock \emph{Academy of Management Journal}, 61\penalty0 (5):\penalty0
+  1667--1691, 2018.
+\newblock \doi{10.5465/amj.2014.1045}.
+
+\bibitem[Engist et~al.(2021)Engist, Merkus, and
+  Schafmeister]{engist2021seeding}
+Oliver Engist, Erik Merkus, and Felix Schafmeister.
+\newblock The effect of seeding on tournament outcomes: Evidence from a
+  regression-discontinuity design.
+\newblock \emph{Journal of Sports Economics}, 22\penalty0 (1):\penalty0
+  115--136, 2021.
+\newblock \doi{10.1177/1527002520955212}.
+
+\bibitem[Gauriot and Page(2019)]{gauriot2019success}
+Romain Gauriot and Lionel Page.
+\newblock Does success breed success? a quasi-experiment on strategic momentum
+  in dynamic contests.
+\newblock \emph{The Economic Journal}, 129\penalty0 (624):\penalty0 3107--3136,
+  2019.
+\newblock \doi{10.1093/ej/uez040}.
+
+\bibitem[Gilsdorf and Sukhatme(2008)]{gilsdorf2008testing}
+Keith~F. Gilsdorf and Vasant~A. Sukhatme.
+\newblock Testing {Rosen's} sequential elimination tournament model: Incentives
+  and player performance in professional tennis.
+\newblock \emph{Journal of Sports Economics}, 9\penalty0 (3):\penalty0
+  287--303, 2008.
+\newblock \doi{10.1177/1527002507306790}.
+
+\bibitem[Haenni(2019)]{haenni2019ever}
+Samuel Haenni.
+\newblock Ever tried. ever failed. no matter? on the demotivational effect of
+  losing in repeated competitions.
+\newblock \emph{Games and Economic Behavior}, 115:\penalty0 346--362, 2019.
+\newblock \doi{10.1016/j.geb.2019.03.012}.
+
+\bibitem[Holm(1979)]{holm1979simple}
+Sture Holm.
+\newblock A simple sequentially rejective multiple test procedure.
+\newblock \emph{Scandinavian Journal of Statistics}, 6\penalty0 (2):\penalty0
+  65--70, 1979.
+
+\bibitem[Imbens and Lemieux(2008)]{imbens2008regression}
+Guido~W. Imbens and Thomas Lemieux.
+\newblock Regression discontinuity designs: A guide to practice.
+\newblock \emph{Journal of Econometrics}, 142\penalty0 (2):\penalty0 615--635,
+  2008.
+\newblock \doi{10.1016/j.jeconom.2007.05.001}.
+
+\bibitem[{International Tennis Federation}(2026)]{itf2026grandslam}
+{International Tennis Federation}.
+\newblock Official grand slam rule book, 2026.
+\newblock URL
+  \url{https://www.itftennis.com/en/about-us/governance/rules-and-regulations/}.
+
+\bibitem[Klaassen and Magnus(2001)]{klaassen2001points}
+Franc J. G.~M. Klaassen and Jan~R. Magnus.
+\newblock Are points in tennis independent and identically distributed?
+  evidence from a dynamic binary panel data model.
+\newblock \emph{Journal of the American Statistical Association}, 96\penalty0
+  (454):\penalty0 500--509, 2001.
+\newblock \doi{10.1198/016214501753168217}.
+
+\bibitem[Kovalchik(2016)]{kovalchik2016searching}
+Stephanie~Ann Kovalchik.
+\newblock Searching for the goat of tennis win prediction.
+\newblock \emph{Journal of Quantitative Analysis in Sports}, 12\penalty0
+  (3):\penalty0 127--138, 2016.
+\newblock \doi{10.1515/jqas-2015-0059}.
+
+\bibitem[Lakens(2017)]{lakens2017equivalence}
+Dani{\"e}l Lakens.
+\newblock Equivalence tests: A practical primer for $t$ tests, correlations,
+  and meta-analyses.
+\newblock \emph{Social Psychological and Personality Science}, 8\penalty0
+  (4):\penalty0 355--362, 2017.
+\newblock \doi{10.1177/1948550617697177}.
+
+\bibitem[Maity et~al.(2025)Maity, Wang, Dehmamy, Medvec, Uzzi, and
+  Wang]{maity2025early}
+Suman~Kalyan Maity, Yang Wang, Nima Dehmamy, Victoria Medvec, Brian Uzzi, and
+  Dashun Wang.
+\newblock Early career setback and future achievement in professional sports.
+\newblock \emph{Scientific Reports}, 15:\penalty0 33505, 2025.
+\newblock \doi{10.1038/s41598-025-17271-z}.
+
+\bibitem[Page and Coates(2017)]{page2017winner}
+Lionel Page and John Coates.
+\newblock Winner and loser effects in human competitions. evidence from equally
+  matched tennis players.
+\newblock \emph{Evolution and Human Behavior}, 38\penalty0 (4):\penalty0
+  530--535, 2017.
+\newblock \doi{10.1016/j.evolhumbehav.2017.02.003}.
+
+\bibitem[Rosenqvist and Nordstr{\"o}m~Skans(2015)]{rosenqvist2015confidence}
+Olof Rosenqvist and Oskar Nordstr{\"o}m~Skans.
+\newblock Confidence enhanced performance? the causal effects of success on
+  future performance in professional golf tournaments.
+\newblock \emph{Journal of Economic Behavior \& Organization}, 117:\penalty0
+  281--295, 2015.
+\newblock \doi{10.1016/j.jebo.2015.06.020}.
+
+\bibitem[Sackmann(2026{\natexlab{a}})]{sackmann_atp}
+Jeff Sackmann.
+\newblock tennis\_atp: {ATP} tennis rankings, results, and stats.
+\newblock Tennis Abstract data repository (subsequently made private),
+  2026{\natexlab{a}}.
+\newblock Originally licensed under CC BY-NC-SA 4.0; archived mirror cited
+  separately.
+
+\bibitem[Sackmann(2026{\natexlab{b}})]{sackmann_wta}
+Jeff Sackmann.
+\newblock tennis\_wta: {WTA} tennis rankings, results, and stats.
+\newblock Tennis Abstract data repository (subsequently made private),
+  2026{\natexlab{b}}.
+\newblock Originally licensed under CC BY-NC-SA 4.0; archived mirror cited
+  separately.
+
+\bibitem[Sunde(2009)]{sunde2009heterogeneity}
+Uwe Sunde.
+\newblock Heterogeneity and performance in tournaments: a test for incentive
+  effects using professional tennis data.
+\newblock \emph{Applied Economics}, 41\penalty0 (25):\penalty0 3199--3208,
+  2009.
+\newblock \doi{10.1080/00036840802243789}.
+
+\bibitem[{tennis-sackmann-archive contributors}(2026)]{sackmann_mirror}
+{tennis-sackmann-archive contributors}.
+\newblock tennis-sackmann-archive: Mirror of {Jeff Sackmann's} {ATP} and {WTA}
+  data repositories.
+\newblock GitHub repository, commit 8373358, 2026.
+\newblock URL \url{https://github.com/Aneeshers/tennis-sackmann-archive}.
+\newblock Accessed 21 December 2026.
+
+\bibitem[{United States Tennis Association}(2024)]{usopen2024prizemoney}
+{United States Tennis Association}.
+\newblock 2024 {US Open} prize money will reach \$75 million, 2024.
+\newblock URL
+  \url{https://www.usopen.org/en_US/news/articles/2024-08-07/2024_us_open_prize_money_will_reach_75_million.html}.
+
+\bibitem[{Women's Tennis Association}(2024)]{wta2024rulebook}
+{Women's Tennis Association}.
+\newblock 2024 {WTA} official rulebook, 2024.
+\newblock URL \url{https://www.wtatennis.com/wta-rules}.
+
+\bibitem[Young(2019)]{young2019channeling}
+Alwyn Young.
+\newblock Channeling fisher: Randomization tests and the statistical
+  insignificance of seemingly significant experimental results.
+\newblock \emph{The Quarterly Journal of Economics}, 134\penalty0 (2):\penalty0
+  557--598, 2019.
+\newblock \doi{10.1093/qje/qjy029}.
+
+\end{thebibliography}

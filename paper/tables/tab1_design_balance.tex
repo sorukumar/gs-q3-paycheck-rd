@@ -1,0 +1,29 @@
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\caption{Baseline covariate balance and first-stage main-draw entry across identification designs (clean non-COVID, non-Wimbledon-2022 samples).}
+\label{tab:balance}
+\begin{tabular}{lrrrrrr}
+\toprule
+ & \multicolumn{2}{c}{Design 1: 2.5\% Share} & \multicolumn{2}{c}{Design 1: Decider (09--24)} & \multicolumn{2}{c}{Design 2: Top-4 Lottery} \\
+\cmidrule(lr){2-3} \cmidrule(lr){4-5} \cmidrule(lr){6-7}
+Baseline Covariate & Diff. & $p_{\text{RI}}$ & Diff. & $p_{\text{RI}}$ & Diff. & $p_{\text{RI}}$ \\
+\midrule
+Pre-Q3 Elo Win Prob. & $-$0.004 & 0.827 & $+$0.029 & 0.088 & --- & --- \\
+Pre-Q3 All-Level Elo & $-$1.8 & 0.783 & $+$11.1 & 0.080 & $-$5.2 & 0.507 \\
+Log Pre-Qualifying Rank & $-$0.010 & 0.767 & $-$0.033 & 0.300 & $-$0.009 & 0.618 \\
+Log 52-Week Lagged Rank & $+$0.120 & 0.042 & $+$0.032 & 0.581 & $+$0.103 & 0.183 \\
+52-Week Lagged Rank (linear) & $+$38.9 & 0.020 & $+$22.5 & 0.143 & $+$30.4 & 0.046 \\
+Player Age (years) & $-$0.14 & 0.724 & $-$0.10 & 0.783 & $-$0.77 & 0.071 \\
+Prior Career Q3 Count & $-$0.04 & 0.895 & $+$0.16 & 0.586 & $+$0.31 & 0.387 \\
+Home-Country Indicator & $-$0.004 & 1.000 & $-$0.004 & 1.000 & $-$0.004 & 1.000 \\
+\midrule
+Omnibus Joint Balance $F$ ($p$) & \multicolumn{2}{c}{$F=0.96$ ($p=0.440$)} & \multicolumn{2}{c}{$F=0.78$ ($p=0.568$)} & \multicolumn{2}{c}{$F=1.69$ ($p=0.126$)} \\
+First-Stage Main-Draw Jump & \multicolumn{2}{c}{$+$83.1\,pp (16.9\% LL)} & \multicolumn{2}{c}{$+$87.4\,pp (12.6\% LL)} & \multicolumn{2}{c}{$+$100.0\,pp (exact)} \\
+Strata (ATP / WTA obs.) & \multicolumn{2}{c}{225 (276 / 174)} & \multicolumn{2}{c}{230 (248 / 212)} & \multicolumn{2}{c}{66 (140 / 124)} \\
+\bottomrule
+\end{tabular}
+\par\vspace{3pt}
+\parbox{0.96\textwidth}{\scriptsize Note: Within-stratum differences (winner minus loser in Design~1; admitted minus non-admitted top-4 loser in Design~2) with 5,000-permutation RI $p$-values. Omnibus $F$-test uses log lagged rank alongside Elo, log current rank, age, and prior Q3 appearances (plus Q3 game margin in Design~2). First-stage jump is $P(\text{Main Draw}\mid W) - P(\text{Main Draw}\mid L)$; the parenthetical percentage is the share of Q3 losers admitted as lucky losers.}
+\end{table}

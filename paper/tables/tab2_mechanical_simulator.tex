@@ -1,0 +1,34 @@
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.1pt}
+\caption{Full paired 52-week ranking-point counterfactual decomposition (2009--2024 ATP/WTA schedules, net of lucky-loser points), covariate-adjusted residuals, tour split, and Wimbledon 2022 zero-points check.}
+\label{tab:simulator}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Specification (2009--2024) & $M$ & Obs. & R1 & Full Pts (95\% CI) & Share [Boot CI] & Residual (95\% CI) & $p_{\text{RI}}$ \\
+\midrule
+\multicolumn{8}{l}{\textbf{Panel A: Year-1 Top-100 Probability, Unadjusted (pp)}} \\
+Design 1: 2.5\% Share (Primary) & 206 & $+$8.7 & $+$0.0 & $+$4.9 [$+$1.6, $+$8.1] & 56\% [17\%, 350\%] & $+$3.9 [$-$6.3, $+$14.0] & 0.500 \\
+Design 1: 3.5\% Share & 307 & $+$10.7 & $+$0.7 & $+$6.2 [$+$3.2, $+$9.2] & 58\% [28\%, 200\%] & $+$4.6 [$-$3.6, $+$12.7] & 0.293 \\
+Design 1: Decider $\le 2$g & 214 & $+$13.1 & $+$0.5 & $+$6.5 [$+$3.0, $+$10.0] & 50\% [21\%, 150\%] & $+$6.5 [$-$2.7, $+$15.8] & 0.200 \\
+Design 2: Top-4 LL Lottery & 52 & $+$6.9 & --- & $+$8.8 [$+$3.3, $+$14.4] & --- & $-$2.0 [$-$15.7, $+$11.8] & 0.876 \\
+Wimbledon 2022 (0 pts) & 29 & $-$3.4 & 0.0 & 0.0 & --- & $-$3.4 [$-$15.3, $+$8.4] & 1.000 \\
+\midrule
+\multicolumn{8}{l}{\textbf{Panel B: Year-1 Top-100 Probability, Covariate-Adjusted for Log Lagged Rank \& Pre-Q3 Elo (pp)}} \\
+Design 1: 2.5\% Share (Primary) & 203 & $+$10.0 & --- & $+$5.0 & 50\% & $+$5.0 [$-$3.7, $+$13.8] & 0.267 \\
+Design 1: 3.5\% Share & 302 & $+$8.1 & --- & $+$6.4 & 78\% & $+$1.8 [$-$5.5, $+$9.1] & 0.628 \\
+Design 1: Decider $\le 2$g & 211 & $+$8.9 & --- & $+$6.3 & 71\% & $+$2.6 [$-$5.4, $+$10.6] & 0.521 \\
+\midrule
+\multicolumn{8}{l}{\textbf{Panel C: Year-1 Top-104 Direct-Acceptance Threshold, Unadjusted (pp)}} \\
+Design 1: 2.5\% Share (Primary) & 198 & $+$7.6 & --- & $+$5.1 [$+$1.7, $+$8.4] & 67\% & $+$2.5 [$-$7.7, $+$12.7] & 0.688 \\
+Design 1: Decider $\le 2$g & 204 & $+$11.3 & --- & $+$6.9 [$+$3.2, $+$10.5] & 61\% & $+$4.4 [$-$4.9, $+$13.8] & 0.405 \\
+\midrule
+\multicolumn{8}{l}{\textbf{Panel D: Tour Split in Primary 2.5\% Window, Year-1 Top-100 Unadjusted (pp)}} \\
+ATP Only (Best-of-5 Main Draw) & 128 & $+$5.5 & $+$0.0 & $+$1.6 [$-$1.5, $+$4.6] & 29\% & $+$3.9 [$-$8.6, $+$16.4] & 0.628 \\
+WTA Only (Best-of-3 Main Draw) & 78 & $+$14.1 & $+$0.0 & $+$10.3 [$+$3.4, $+$17.1] & 73\% & $+$3.8 [$-$13.6, $+$21.3] & 0.760 \\
+\bottomrule
+\end{tabular}
+\par\vspace{3pt}
+\parbox{0.98\textwidth}{\scriptsize Note: $M$ is pairs (Design~1, Wimbledon 2022) or strata (Design~2); R1 is first-round-only points explained; Full Pts 95\% CIs are clustered by player; Share [Boot CI] uses 5,000 paired bootstrap resamples conditional on positive observed ITT (for Primary 2.5\%, \SimPrimarySharePctDenomLeZero\% of draws have $\le 0$ ITT, \SimPrimarySharePctResidLeZero\% have residual $\le 0$, and \SimPrimarySharePctShareGeHundred\% have positive ITT with share $\ge 100$\%). In Design~1, losers admitted as lucky losers receive the net increment (opponent's qualifier points minus their own lucky-loser points). Panel~B partials out log 52-week lagged rank and pre-Q3 Elo within pairs; its $p$-values are approximate residualized RI (2,000 permutations).}
+\end{table}

@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Code is MIT licensed (see LICENSE). Derived ATP/WTA summary artifacts are licensed under CC BY-NC-SA 4.0 (see LICENSE-DATA)."
+title: "Code and replication package for: Lucky Losers and Close Calls: Does Grand Slam Main-Draw Entry Change Tennis Careers, or Just Ranking Points?"
+type: software
+authors:
+  - family-names: Kumar
+    given-names: Saurabh
+    orcid: "https://orcid.org/0009-0004-7944-3492"
+repository-code: "https://github.com/sorukumar/gs-q3-paycheck-rd"
+url: "https://sorukumar.com/"
+license: MIT
+version: v3.2
+date-released: 2026-12-28
+keywords:
+  - sports economics
+  - tennis
+  - randomization inference
+  - ranking systems
+  - lucky losers

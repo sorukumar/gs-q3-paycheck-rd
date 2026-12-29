@@ -1,0 +1,243 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage[round]{natbib}
+\usepackage[hyphens]{url}
+\def\UrlBreaks{\do\/\do-\do_\do.\do?\do=\do&}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Lucky Losers and Close Calls: Does Grand Slam Main-Draw Entry Change Tennis Careers, or Just Ranking Points?},
+  pdfauthor={Saurabh Kumar}
+}
+
+% Every empirical number in the prose is a macro written by src/01_q3_engine.py (v3.2).
+\input{numbers.tex}
+
+\providecommand*{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\newcommand{\pRI}{p_{\mathrm{RI}}}
+\setlength{\emergencystretch}{2em}
+
+\title{Lucky Losers and Close Calls: Does Grand Slam Main-Draw Entry\\
+Change Tennis Careers, or Just Ranking Points?}
+\author{Saurabh Kumar\\[2pt]
+  {\normalsize Independent Researcher, Austin, TX}\\
+  {\normalsize \href{mailto:saurabh@sorukumar.com}{\texttt{saurabh@sorukumar.com}} \quad$\cdot$\quad ORCID: \href{https://orcid.org/0009-0004-7944-3492}{0009-0004-7944-3492}}}
+\date{Working Paper --- December 2026 (Not Yet Peer-Reviewed)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+Winning a Grand Slam qualifying final puts a player outside the Top 100 into the main draw and awards a large block of ranking points. At the 2024 US Open, that single match raised a player's guaranteed payout from \$52,000 to \$100,000. Because professional tennis rankings sum points over a rolling 52-week window, winning lifts a player's rank mechanically before skill or career persistence can change. We compare winners and losers of near-coin-flip ATP and WTA qualifying finals (\ArmTwoPrimaryPairs{} close pairs), corroborated by the Grand Slam top-4 lucky-loser lottery across 2006--2024. Inference relies on within-stratum randomization tests, Holm multiplicity adjustments, formal equivalence bounds, and a 52-week counterfactual crediting losers with their opponent's main-draw points. Across designs, Grand Slam main-draw entry produces no detectable lasting gain in careers or underlying skill. None of four primary outcomes---two-year survival, two-year ranking points, Year-2 Top-100 entry, or opponent-adjusted win rate---survives multiplicity correction. Qualifiers do enter the Top 100 more often in Year~1 (\YrOneTopHundredPrimary{} percentage points unadjusted; \YrOneTopHundredPrimaryAdj{} adjusted), but paired points account for \SimPrimaryShare{}\% of that gain. Almost all of that mechanical lift comes from winning main-draw matches rather than first-round bonuses, explaining the entire gap between WTA and ATP Year-1 surges. Once those points expire, the advantage fades---a caution against reading rolling ranking jumps as durable career breaks without a mechanical counterfactual.
+\end{abstract}
+
+\medskip
+\noindent\textbf{Keywords:} tennis; lucky loser; Grand Slam qualifying; ranking points; randomization inference; matched pairs; career persistence.\\[3pt]
+\noindent\textbf{JEL Classification:} Z20; Z22; C12; C21; J24.
+
+\section{Introduction}\label{sec:intro}
+
+A single qualifying match decides which of two players, typically ranked around \#\PrimaryMedianRank{} in the world, enters a Grand Slam main draw. The winner receives ranking points, a main-draw stage, and a sharp payout jump: at the 2024 US Open, a third-round qualifying loss paid \$52,000, whereas a first-round main-draw appearance paid \$100,000 \citep{usopen2024prizemoney}. Because \PrimaryOutsideTopHundredPct{}\% of players in our close-match sample start outside the Top 100, broadcasters and tour commentary routinely treat qualifying as a career-changing break. If early financial or visibility shocks compound, winning that match should leave a durable mark on survival, rankings, and performance. If they do not, any short-run gap should trace back to the points the tournament mechanically awards.
+
+Separating career change from ranking mechanics matters because tennis rankings are both an outcome and an input. A player's ranking is a rolling sum of points earned over the previous 52 weeks, and that ranking determines direct entry into future tour events. Winning a qualifying final therefore raises a player's rank by construction before any shift in skill, confidence, or effort occurs. Prior empirical work on narrow wins and losses focuses on different horizons or mechanisms. \citet{page2017winner}, \citet{gauriot2019success}, and \citet{rosenqvist2015confidence} study short-run momentum and confidence in the immediately following set, match, or event, while \citet{dai2018quitting} and \citet{haenni2019ever} study discouragement and tournament entry. Related sports-economics work examines prize-money effort incentives and seeding cutoffs \citep{gilsdorf2008testing,sunde2009heterogeneity,engist2021seeding}. Closest to our multi-year horizon, \citet{maity2025early} use tour-level tennis lucky-loser and unlucky-loser cutoffs as a natural experiment and report that early setbacks can lead non-winners to outperform winners long term. We complement that literature by focusing on the highest-stakes entry threshold in tennis---Grand Slam main draws---where both near-random assignment and the rolling 52-week point schedule can be audited explicitly.
+
+We combine two sources of quasi-random main-draw entry. Design~1, our primary benchmark, pairs winners and losers of the same third-round qualifying (Q3) match when each player won between 47.5\% and 52.5\% of total points; wider point-share, deciding-set, and local-linear specifications provide precision and robustness checks. Design~2 corroborates those estimates with the Grand Slam top-4 lucky-loser lottery across 2006--2024, where admission order among the four highest-ranked eligible losers is set by lot. Because \PrimaryLoserLLPct{}\% of Q3 losers in the primary window still reach the main draw as lucky losers, Design~1 yields a first-stage main-draw entry jump of \PrimaryFirstStagePct{} percentage points. To isolate ranking-point accounting, we build a paired 52-week counterfactual that credits each loser with the net Grand Slam points earned by the opponent who beat them, subtracting any lucky-loser points the loser actually received.
+
+Our headline result is a set of bounded nulls on lasting career outcomes. Across all designs and windows, none of four primary outcomes---24-month activity (P1), 24-month log ranking points (P2), Year-2 Top-100 entry (P3), or 12-month opponent-adjusted win rate (P4)---survives Holm multiplicity correction in unadjusted tests (Table~\ref{tab:primaries}). Career survival at 24 months is statistically equivalent to zero within $\pm 5$ percentage points in the full-span deciding-set window, and 12-month win rates against a frozen pre-Q3 Elo baseline show a tight null in the balanced primary window. Qualifiers do reach the Top 100 more often in Year~1, and paired points supply a reliably positive mechanical increment (\SimPrimaryExpl{} percentage points, or \SimPrimaryShare{}\% of the unadjusted gain; Table~\ref{tab:simulator}). Nearly seven in ten qualifiers (\PrimaryWinnerROneTwoEightPct{}\%) lose in Round~1, where the first-round bonus generates \SimPrimaryROne{} percentage points of Top-100 movement; the mechanical lift comes entirely from qualifiers who win main-draw matches. That same deep-run mechanism accounts for the entire tour gap: WTA qualifiers jump into the Top 100 nearly three times as often as ATP qualifiers in Year~1, yet subtracting paired points leaves virtually identical, non-significant residuals on both tours. At the same time, residual intervals remain wide, so the data cannot separate pure point accounting from modest Year-1 non-mechanical channels; upper 95\% confidence limits rule out non-mechanical Year-1 residuals above \SimPrimaryResidHiAbs{} percentage points unadjusted (\SimPrimaryResidAdjHiAbs{} adjusted).
+
+The paper makes three contributions. First, it establishes bounded nulls for career survival, Year-2 rankings, and match-level skill after a high-stakes Grand Slam threshold, pairing Holm-adjusted randomization tests with equivalence bounds and 80\%-power minimum detectable effects. Second, it introduces a net-of-lucky-loser 52-week counterfactual that separates first-round bonuses from deep-run point windfalls and explains the ATP--WTA divergence in short-run Top-100 entry. Third, it audits the Grand Slam lucky-loser draw across 2006--2024, confirming uniform admission rates across top-four slots in both early and recent eras. Section~\ref{sec:setting} outlines the institutional setting, Section~\ref{sec:data} describes the data, Section~\ref{sec:design} details the designs and inference, Section~\ref{sec:results} presents the results, and Section~\ref{sec:limits} states limitations.
+
+\section{Institutional Setting}\label{sec:setting}
+
+\paragraph{Qualifying and financial stakes.} Each Grand Slam singles main draw contains 128 places filled by direct acceptance on ranking, wild cards, and qualifiers who win three rounds of qualifying the prior week. The third qualifying round, Q3, pits two players who have each won twice for one main-draw berth. ATP qualifying awards 16 main-draw spots at every Grand Slam in our sample; WTA qualifying awarded 12 at three majors and 16 at the US Open through 2018 before expanding to 16 at all four majors. Beyond exposure and points, winning Q3 carries an immediate financial jump: at the 2024 US Open, guaranteed singles prize money rose from \$52,000 for a Q3 loss to \$100,000 for a first-round main-draw exit \citep{usopen2024prizemoney}, with comparable relative jumps across the other majors.
+
+\paragraph{Lucky losers.} When a main-draw player withdraws after the qualifying draw is set, a Q3 loser who signed in as available enters as a lucky loser. Under the Official Grand Slam Rule Book \citep{itf2026grandslam}, admission priority relies on computer ranking with a random draw at the top to deter tanking. When up to two vacancies exist at the end of qualifying, the order of the four highest-ranked eligible losers is drawn by lot, and subsequent vacancies follow strict ranking order. When more than two main-draw withdrawals exist at the end of qualifying, the random-draw pool expands to the number of withdrawals plus two. Because only players who sign in on site are eligible, Design~2 pairs this institutional rule with empirical slot-uniformity and covariate-balance checks.
+
+\paragraph{Ranking points.} Both tours rank players by points accumulated over the preceding 52 weeks \citep{atp2024rulebook,wta2024rulebook}. On the ATP, a qualifier adds a qualifying bonus (25 points in 2009--2023; 30 points in 2024) to every main-draw round reached, while a Q3 loser earns 16 points. On the WTA in 2014--2024, a qualifier receives 40 total points for a first-round loss compared with 30 for a Q3 loss. From the second round onward, WTA qualifiers add full main-draw round points (for example, $40+70=110$ at R64 and $40+130=170$ at R32). Panel~A of Table~\ref{tab:schedules_ladder} summarizes the 2009--2024 schedules, which we cross-checked against post-Slam weekly ranking increments in the archive. Because direct acceptance into Grand Slam main draws cuts off near rank 100--104, points won in a single run can unlock entry into subsequent majors.
+
+\paragraph{Two disruptions.} Both tours suspended play in March 2020 and froze ranking rules through 2021, canceling 2020 Wimbledon and US Open qualifying. At Wimbledon 2022, the ATP and WTA awarded zero ranking points while prize money remained intact. We exclude pandemic-affected windows from our clean samples and use Wimbledon 2022 as a descriptive zero-points benchmark.
+
+\paragraph{Conceptual framework and testable predictions.} Four mechanisms could link Grand Slam qualification to subsequent careers, each implying a distinct empirical signature. First, a \emph{liquidity and investment channel} predicts that the roughly \$48,000 payout relieves travel, coaching, or medical constraints for players around rank \#\PrimaryMedianRank{}, improving two-year survival (P1) and 12-month opponent-adjusted win rate (P4). Second, a \emph{psychological channel} predicts an immediate shift in P4---positive under a confidence or winner effect \citep{page2017winner}, or negative if an early setback motivates non-winners to outperform \citep{maity2025early}. Third, a \emph{rank-unlocked access channel} predicts higher tour-level match share, direct Slam acceptance, and a positive non-mechanical Year-1 Top-100 residual. Fourth, \emph{pure 52-week point accounting} predicts zero lift from first-round exits, a mechanical Year-1 Top-100 bump concentrated in qualifiers who win main-draw matches (larger on the best-of-three WTA than best-of-five ATP), no gain at point-free Wimbledon 2022, and reversion once those points expire in Year~2.
+
+\section{Data}\label{sec:data}
+
+\paragraph{Source and checksum freeze.} Match and ranking records originate from Jeff Sackmann's \texttt{tennis\_atp} and \texttt{tennis\_wta} archives \citep{sackmann_atp,sackmann_wta} (subsequently made private) and are drawn from a pinned public mirror at commit \texttt{\SackmannShaShort} \citep{sackmann_mirror}. We load tour-level, qualifying, Challenger, Futures, and ITF matches from 1995 through 2025 alongside weekly ranking files through early 2026. The pipeline verifies the SHA-256 checksum of every input file against a committed manifest on each run and halts on any mismatch.
+
+\paragraph{Q3 panel and serve-stats coverage.} Identifying Grand Slam Q3 matches yields \TotalQThreeRows{} player-match rows (\AtpQThreeRows{} ATP from 2000; \WtaQThreeRows{} WTA from 1995). We drop \RetWoDropped{} rows from retirements, walkovers, and defaults because those matches were not decided on court. In the archive, WTA 2014 Wimbledon qualifying is absent and WTA 2014 Australian Open and French Open qualifying are incomplete. Players in the primary close-match sample have a median pre-match rank of \#\PrimaryMedianRank{} (interquartile range \#\PrimaryRankQTwoFive{}--\#\PrimaryRankQSevenFive{}; \PrimaryOutsideTopHundredPct{}\% outside the Top 100) across \PrimaryUniquePlayers{} distinct players. A player's point share $s$ is the fraction of total match points won, derived from serve statistics. Importantly, qualifying serve statistics are absent from the archive in 2009, 2016, and 2017 (and on the WTA in 2015), so clean point-share pairs span 2010--2015, the 2018 Australian Open, and 2022--2024; the deciding-set window fills those gap years continuously.
+
+\paragraph{Leak-free all-level Elo.} We compute sequential all-level Elo ratings across tour, qualifying, Challenger, Futures, and ITF matches \citep{kovalchik2016searching}. Ratings start at 1500 with update weight $250/(n+5)^{0.4}$ (scaled by 0.75 at Futures level), skipping walkovers and defaults. Within each tournament week, Grand Slam qualifying is processed strictly before the main draw and before all same-Monday events, and the pipeline asserts zero chronology violations across all majors.
+
+\paragraph{Outcomes and follow-up screens.} Time is measured in days from the Monday of the Grand Slam main-draw week. Four primary outcomes test lasting career change:
+\begin{itemize}
+\item \textbf{P1 (Active at 24 months):} any recorded match between days 548 and 730.
+\item \textbf{P2 (Log ranking points at 24 months):} $\ln(1+x)$ for median weekly points $x$ in days 700--760 (zero if unranked while lists exist).
+\item \textbf{P3 (Year-2 Top-100):} best rank $\le 100$ in days 380--745, for players ranked outside the Top 100 before Q3.
+\item \textbf{P4 (12-month opponent-adjusted win rate):} mean win indicator minus win probability implied by the player's frozen pre-Q3 Elo and each opponent's pre-match Elo over days 22--365 (for players with at least five completed matches).
+\end{itemize}
+Freezing each player's own rating at its pre-Q3 value prevents P4 from absorbing rating updates caused by Q3 itself. The central secondary outcome is Year-1 Top-100 (best rank $\le 100$ in days 28--365 for players starting outside the Top 100), along with a Top-104 direct-acceptance threshold. Additional secondary outcomes track 12-month tour-level match share, ATP Grand Slam direct acceptance at 12 and 24 months, active-only P2, 12-month Elo change, and 36-month activity. Clean samples drop Wimbledon 2022 and any event whose 24-month follow-up overlaps March 2020--August 2021. Because weekly rankings extend into 2026, all 12-month outcomes---including Year-1 Top-100 and P4---observe the full 2024 cohort, whereas 24-month match outcomes (P1 and P3) require follow-up through December 2025.
+
+\section{Designs and Inference}\label{sec:design}
+
+\subsection{Design 1: Close-match matched pairs (primary)}\label{sec:design1}
+
+Within a Q3 match, the winner enters the main draw while the loser exits unless recalled as a lucky loser. Because tennis points are nearly independent and identically distributed \citep{klaassen2001points}, outcomes of matches near a 50--50 point split approximate a coin flip conditional on baseline strength. Treating each match $m$ as a stratum, we estimate
+\begin{equation}
+Y_{im} = \alpha_m + \tau D_{im} + \varepsilon_{im},
+\label{eq:pairs}
+\end{equation}
+where $D_{im}=1$ for the winner and $\alpha_m$ is a match fixed effect. With two players per match, $\hat\tau$ is the mean within-match difference. Because some Q3 losers still enter as lucky losers, $\hat\tau$ is an intention-to-treat (ITT) effect of winning Q3. In our primary window, 100\% of winners and \PrimaryLoserLLPct{}\% of losers (\PrimaryLoserLLCount{} players) play the main draw, yielding a first-stage entry jump of \PrimaryFirstStagePct{} percentage points (implied Wald/LATE scaling of \PrimaryLateMult{}$\times$; Table~\ref{tab:balance}).
+
+Our primary window keeps matches with $|s-1/2| \le 0.025$ because it achieves tight balance on pre-match Elo (Section~\ref{sec:balance}). Because this choice followed diagnostic balance checks, we report every window side by side: a wider 3.5\% point-share window, a 2009--2024 deciding-set window ($\le 2$-game final-set margin, covering the serve-stats gap years), and a full-span deciding-set window across all clean seasons. Because winning is not a deterministic cutoff in point share, Design~1 is a matched-pair design rather than a sharp regression discontinuity. As a smoothing check, we fit triangular-kernel local-linear regressions on $x = s-1/2$ with separate slopes by outcome at bandwidths 0.025 to 0.075 \citep{imbens2008regression}.
+
+\subsection{Design 2: Top-4 lucky-loser lottery (corroboration)}\label{sec:design2}
+
+For each tour, year, and major from 2006 to 2024, we rank Q3 losers on the Monday before the main draw so the four highest-ranked occupy slots 1 to 4. Under the Grand Slam rule \citep{itf2026grandslam}, admission among those four is random when one to three total vacancies occur. Our pure lottery sample retains strata with one to three total Q3-loser admissions and one to three from slots 1--4. Of \TotalStrataSixToTwentyFour{} qualifying strata, \ArmOneAllStrata{} enter the pure lottery sample and \ArmOneCleanStrata{} survive the clean-sample screens (\ArmOneCleanObs{} top-four losers observed on P4; \ArmOneCleanLLs{} admitted).
+
+This screen drops strata with zero or four top-four admissions (no within-stratum variation), \ArmOneKZeroStrata{} strata admitting only lower-ranked losers, and \ArmOneDroppedKGeFour{} strata (ten in 2021--2024) where four or more losers entered without all top-four players entering. Under the Grand Slam rulebook's ``withdrawals + 2'' expansion clause, high-withdrawal strata legitimately expand the lottery beyond slot~4, and non-sign-in or entry-deadline ranking differences can also shift slots. Including those \ArmOneDroppedKGeFour{} strata as a sensitivity check leaves every primary null intact (minimum Holm $p = \ArmOneVOneMinHolm$). We estimate \eqref{eq:pairs} with tour-year-event strata and $D=1$ for admitted players. To verify that admission does not simply follow ranking order, we test uniformity across slots 1--4 via a $\chi^2$ test pooled over 2006--2024 and split across 2006--2017 versus 2018--2024.
+
+\subsection{Inference}\label{sec:inference}
+
+Unless otherwise noted (slot-uniformity $\chi^2$, omnibus balance $F$, local-linear Wald, and TOST equivalence tests), all $p$-values are two-sided Monte Carlo randomization-inference (RI) $p$-values computed within strata \citep{young2019channeling}. Design~1 flips the sign of each within-match difference; Design~2 permutes admission within each top-four pool holding the number admitted fixed. We compute $\pRI = (b+1)/(N+1)$ with $N=10{,}000$ permutations for outcomes and $N=5{,}000$ for balance and Wimbledon 2022. Standard errors and 95\% confidence intervals are clustered by player \citep{cameron2008bootstrap}, and 80\%-power minimum detectable effects (MDEs) equal 2.8 standard errors. Binary outcomes include two one-sided tests (TOST) of equivalence within $\pm 5$ percentage points \citep{lakens2017equivalence}, and the four primary outcomes receive Holm step-down correction within each design and window \citep{holm1979simple}.
+
+Covariate-adjusted estimates partial out log 52-week lagged rank and pre-Q3 Elo (plus age in Design~2) within strata before applying 2,000 permutations; because residualization is estimated prior to permutation, we label these $p$-values approximate. For the counterfactual decomposition, we report player-clustered 95\% intervals for the explained component and 5,000-replicate paired-bootstrap percentile intervals for the accounting share conditional on a positive observed ITT.
+
+\subsection{Paired 52-week ranking-point counterfactual}\label{sec:simulator}
+
+For each Q3 loser $l$ in a 2009--2024 Design~1 match $m$, let $r_{w(m)}$ denote the furthest main-draw round reached by winner $w(m)$, and let $P(\cdot)$ be the tour- and era-specific schedule in Table~\ref{tab:schedules_ladder}. If $l$ did not enter the main draw, we credit $l$ with the winner's point increment over a Q3 loss, $\Delta_m^{\text{win}} = P_{\mathrm{Q}}(r_{w(m)}) - P(\mathrm{Q3})$. If $l$ was later admitted as a lucky loser and reached round $r_l$, we subtract $l$'s own lucky-loser increment $\Delta_l^{\text{LL}} = P_{\mathrm{LL}}(r_l) - P(\mathrm{Q3})$ to prevent double-counting. The net credited increment is
+\begin{equation}
+\Delta_m^{\text{net}} = \Delta_m^{\text{win}} - \mathbf{1}\{\text{LL}_l\}\,\Delta_l^{\text{LL}}.
+\label{eq:delta}
+\end{equation}
+Let $\pi_{lt}$ denote $l$'s observed weekly ranking points and $c_t$ the 100th-ranked player's threshold. The simulated Year-1 Top-100 indicator is
+\begin{equation}
+\tilde Y_l = \mathbf{1}\Bigl\{ \pi_{lt} + \Delta_m^{\text{net}} \ge c_t \text{ for some week } t \in [28, 365] \Bigr\}.
+\label{eq:sim}
+\end{equation}
+Defining the residual outcome as $Y^R = D\,Y + (1-D)\,\tilde Y$ and re-estimating \eqref{eq:pairs} yields the residual effect $\hat\tau_R$, while $\hat\tau - \hat\tau_R$ is the mechanical component explained by Grand Slam points. A first-round-only variant fixes $r_{w(m)}$ at R128 for all winners. In Design~2, non-admitted top-four losers receive the stratum-mean lucky-loser point increment; at Wimbledon 2022, points are zero by construction. Because \eqref{eq:sim} holds each loser's subsequent tournament schedule fixed, any residual combines skill, confidence, financial channels, and improved tournament entries bought by a higher rank.
+
+\section{Results}\label{sec:results}
+
+\subsection{Balance, first stage, and lottery validity}\label{sec:balance}
+
+The primary close-match window balances baseline strength cleanly and passes joint balance tests across all covariates. Table~\ref{tab:balance} and Figure~\ref{fig:balance} summarize baseline balance and first-stage main-draw entry. Across the \ArmTwoPrimaryPairs{} primary pairs (\ArmTwoPrimaryAtp{} ATP, \ArmTwoPrimaryWta{} WTA), pre-Q3 Elo is tightly balanced ($\pRI = \ArmTwoPrimaryEloExpP$ on Elo win probability), and the omnibus joint test passes easily ($p = \ArmTwoPrimaryOmniP$). The lone covariate with a modest gap is 52-week lagged rank: winners were ranked worse one year earlier on a log scale ($\pRI = \PrimaryLogLagP$), indicating faster recent climbers. On a raw linear rank scale that gap looks larger (\ArmTwoPrimaryLagDiff{} places) because of right-tail outliers up to \PrimaryLagMaxDiff{} spots, whereas the median within-pair difference is just \PrimaryLagMedian{} places (sign-test $p = \PrimaryLagSignP$). The 2009--2024 deciding-set window also passes joint balance, though its winners lean slightly stronger on pre-Q3 Elo. First-stage main-draw entry jumps by \PrimaryFirstStagePct{} percentage points in the primary window and \DecZeroNineFirstStagePct{} points in the deciding-set window (Table~\ref{tab:balance}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_balance_and_slots.pdf}
+\caption{Validity checks. Left: main-draw admission rates by ranking slot among the four highest-ranked Q3 losers in Design~2 lottery strata (with 95\% intervals); strict ranking priority would admit slot~1 in every stratum. Right: standardized winner-minus-loser covariate differences in Design~1 windows (with 95\% intervals).}
+\label{fig:balance}
+\end{figure}
+
+\input{tables/tab1_design_balance.tex}
+
+Admission rates in Design~2 do not decline with ranking slot, consistent with random draw priority among the top four. Across all \ArmOneAllStrata{} lottery strata, slot admission rates show no statistically significant departure from uniformity ($\chi^2_3 = \SlotChiSq$, $p = \SlotChiP$; Figure~\ref{fig:balance}, left), and splitting into 2006--2017 versus 2018--2024 confirms stability across eras ($p = \SlotEarlyChiP$ and $p = \SlotLateChiP$). Joint balance on log lagged rank and baseline covariates passes ($p = \ArmOneOmnibusP$; Table~\ref{tab:balance}), though admitted losers still skew slightly younger. That pattern is consistent with younger, rising players remaining on site to sign in as alternates, so we treat Design~2 as corroboration rather than our primary benchmark.
+
+\subsection{Year-1 ranking gains, point accounting, and tour divergence}\label{sec:mechanical}
+
+Qualifiers reach the Top 100 more often in Year~1, and paired Grand Slam points explain roughly half of that short-run bump across every window. Table~\ref{tab:simulator} and Figure~\ref{fig:decomp} report the decomposition across all 2009--2024 specifications, including the full 2024 cohort and netting out lucky-loser points. Across \YrOneTopHundredPrimaryPairs{} eligible primary pairs, the Year-1 Top-100 effect is \YrOneTopHundredPrimary{} percentage points unadjusted ($\pRI = \YrOneTopHundredPrimaryP$) and \YrOneTopHundredPrimaryAdj{} points adjusted (approximate $\pRI = \YrOneTopHundredPrimaryAdjP$) for log lagged rank and pre-Q3 Elo. Crediting losers with paired opponents' net points explains a reliably positive \SimPrimaryExpl{} percentage points (\SimPrimaryShare{}\% unadjusted; \SimPrimaryShareAdj{}\% adjusted) and leaves residuals statistically indistinguishable from zero both unadjusted and adjusted (Table~\ref{tab:simulator}, Panels~A--B). The wider 3.5\% and deciding-set windows show the same pattern, with adjusted residuals shrinking to \SimThreeFiveResidAdj{} and \SimDecResidAdj{} percentage points.
+
+\input{tables/tab2_mechanical_simulator.tex}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_mechanical_decomposition.pdf}
+\caption{Decomposition of the Year-1 Top-100 effect across 2009--2024 schedules. Panel~A compares all designs; Panel~B splits the primary 2.5\% window by tour format (ATP best-of-five vs.\ WTA best-of-three, with share of qualifiers winning at least one main-draw match). Bars show observed ITT, mechanical paired-point component, and residual with player-clustered 95\% confidence intervals.}
+\label{fig:decomp}
+\end{figure}
+
+First-round appearances alone generate almost no Top-100 movement; the mechanical surge comes from qualifiers who win main-draw matches. In the primary window, \PrimaryWinnerROneTwoEightPct{}\% of Q3 winners lose in the first round, and crediting every loser with first-round points explains \SimPrimaryROne{} percentage points (Table~\ref{tab:simulator}, column ``R1''). The mechanical gain is instead driven by the \PrimaryWinnerRSixFourPlusPct{}\% of qualifiers who advance to the second round or further, where incremental point payouts jump several-fold.
+
+That deep-run mechanism accounts for the entire gap between WTA and ATP Year-1 Top-100 surges (Table~\ref{tab:simulator}, Panel~D). On the ATP (best-of-five main draw), \PrimaryAtpRSixFourPlusPct{}\% of qualifiers win at least one main-draw match, producing a modest \AtpSimObs{}-point Year-1 Top-100 gain and a \AtpSimExpl{}-point mechanical increment. On the WTA (best-of-three main draw), \PrimaryWtaRSixFourPlusPct{}\% advance past round one and earn steeper point jumps (Table~\ref{tab:schedules_ladder}, Panel~A), generating a \WtaSimObs{}-point raw gain of which \WtaSimExpl{} points (\WtaSimShare{}\%) are purely mechanical. Stripping out paired points leaves virtually identical, statistically null residuals on both tours (\AtpSimResid{} points on the ATP and \WtaSimResid{} points on the WTA; Table~\ref{tab:simulator}, Panel~D).
+
+Precision on the accounting share remains limited, so we state a bounded conclusion rather than claiming pure accounting. In the primary window, the paired-bootstrap 95\% interval on the share is wide (\SimPrimaryShareBootLo{}\%--\SimPrimaryShareBootHi{}\%), and the residual 95\% interval spans both zero and the full observed gain (80\%-power MDE \SimPrimaryResidMde{} percentage points unadjusted; Table~\ref{tab:simulator}). The data therefore cannot exclude modest non-mechanical Year-1 channels such as improved tournament entry, but upper 95\% confidence limits rule out non-mechanical Year-1 residuals above \SimPrimaryResidHiAbs{} percentage points unadjusted (\SimPrimaryResidAdjHiAbs{} adjusted). Both Design~2 (where stratum-mean lucky-loser points over-explain the observed gain) and Wimbledon 2022 ($\WimTwentyTwoTopHundred$ points across \WimTwentyTwoEligiblePairs{} eligible pairs with zero points awarded) align with this reading.
+
+\subsection{Persistence, career survival, and match-level skill}\label{sec:primaries}
+
+No lasting career gain persists into Year~2, and none of the four primary outcomes survives Holm multiplicity correction in any unadjusted test. Table~\ref{tab:primaries} reports P1 through P4 across all designs and windows, and Figure~\ref{fig:dynamic} plots the trajectory across horizons. Across all sixteen unadjusted primary tests in Table~\ref{tab:primaries}, the smallest Holm-adjusted $p$-value is \ArmOnePTwoHolm{} (Design~2 P2).
+
+\input{tables/tab3_primary_outcomes.tex}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig3_dynamic_effects.pdf}
+\caption{Main-draw entry effects by outcome and horizon, with player-clustered 95\% intervals. Design~1 shows ITT effects of winning a close Q3 match; Design~2 compares admitted and non-admitted top-four losers. Direct acceptance here pools both tours; Table~\ref{tab:schedules_ladder} reports the ATP-only version because WTA entry tags are incomplete.}
+\label{fig:dynamic}
+\end{figure}
+
+\paragraph{Year-2 rankings.} Any Year-1 Top-100 advantage fades once Grand Slam points drop out of the rolling 52-week ledger. In the primary window, Year-2 Top-100 entry (P3) is $\PThreePrimary$ percentage points (Table~\ref{tab:primaries}, Panel~A), with an upper 95\% confidence bound of \PThreePrimaryHi{} points.
+
+\paragraph{Career survival.} Winning Q3 does not measurably alter the likelihood of remaining active two years later. Primary-window 24-month activity (P1) is \POnePrimary{} percentage points, and pooling all \ArmTwoFullDecPairs{} clean full-span deciding-set pairs yields \POneDecFull{} percentage points (Table~\ref{tab:primaries}, Panel~C). That full-span estimate establishes statistical equivalence to zero within $\pm 5$ percentage points (TOST $p = \POneDecFullTost$), whereas the narrower 2009--2024 deciding-set and primary windows do not achieve $\pm 5$-point equivalence on their own.
+
+\paragraph{Match-level skill.} Opponent-adjusted match performance shows a tight null in the balanced primary design. Over the following 12 months, P4 equals \PFourPrimary{} percentage points both unadjusted ($\pRI = \PFourPrimaryP$) and after covariate adjustment (Table~\ref{tab:primaries}, Panel~A), even though freezing pre-Q3 Elo should mildly favor winners on steeper trajectories. Unadjusted point estimates lean positive in the deciding-set windows and Design~2 without surviving Holm correction, and 12-month Elo change shows no consistent sign (Table~\ref{tab:schedules_ladder}). As noted in Section~\ref{sec:robust}, covariate adjustment in the full-span deciding-set window produces the lone post-adjustment Holm-significant primary estimate, preventing an absolute claim of zero skill difference across every specification.
+
+\subsection{Career ladder and lottery corroboration}\label{sec:ladder}
+
+Secondary career-ladder metrics show suggestive positive shifts in less balanced samples but stay null in the primary design (Table~\ref{tab:schedules_ladder}, Panel~B). In Design~2, admitted lucky losers hold \ArmOnePTwo{} more log ranking points at 24 months (Holm $p = \ArmOnePTwoHolm$), dropping to \ArmOnePTwoAdj{} after controlling for log lagged rank, age, and Elo. Admitted players also play \ArmOneMainShare{} percentage points more of their next year at tour level ($\pRI = \ArmOneMainShareP$). Because these secondary outcomes lack multiplicity adjustment, come from the underpowered lottery design (P3 MDE \ArmOneMdePThree{} points), and remain sensitive to sign-in selection, we do not assign them causal weight. In Design~1, the deciding-set window shows higher tour-level match share and ATP Year-1 direct acceptance, whereas both effects attenuate toward zero with wide intervals in the Elo-balanced primary window.
+
+\input{tables/tab4_schedules_and_ladder.tex}
+
+\subsection{Robustness}\label{sec:robust}
+
+\paragraph{Local-linear smoothing.} Figure~\ref{fig:bandwidth} shows triangular-kernel local-linear estimates across bandwidths from 0.025 to 0.075 in the clean 2009--2024 sample. Paired ranking points account for \LlShareMin{}\% to \LlShareMax{}\% of the local-linear Year-1 Top-100 point estimates across bandwidths, and every 95\% confidence interval for the Year-1 residual, Year-2 Top-100 (P3), and frozen-Elo win rate (P4) includes zero.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig4_bw_sensitivity.pdf}
+\caption{Local-linear point-share smoothing on the clean 2009--2024 sample. Triangular-kernel estimates of winning Q3 at bandwidths $h \in [0.025, 0.075]$ with player-clustered 95\% intervals for observed Year-1 Top-100, residual Year-1 Top-100 after paired points, Year-2 Top-100 (P3), and 12-month frozen-Elo win rate (P4).}
+\label{fig:bandwidth}
+\end{figure}
+
+\paragraph{Covariate adjustment.} Partialing out log 52-week lagged rank and pre-Q3 Elo leaves every Year-1 residual null (Table~\ref{tab:simulator}, Panel~B) and leaves all four primary outcomes null in the primary 2.5\% window, the 3.5\% window, the 2009--2024 deciding-set window, and Design~2. One exception emerges in the full-span deciding-set window (Table~\ref{tab:primaries}, Panel~C): adjusted P4 rises to \PFourDecFullAdj{} points (Holm $p = \PFourDecFullAdjHolm$). We caution against over-interpreting this single adjusted estimate because adjusted P4 is strictly null in the Elo-balanced primary window, residualized permutation $p$-values are approximate, and the estimate appears in only one non-primary window.
+
+\paragraph{Alternative lottery samples and Top-104 cutoff.} Restricting Design~2 to strict \texttt{LL}-tagged strata, ATP-only strata, each player's first pool appearance, pandemic-inclusive years, or the expanded $K \ge 4$ strata yields no Holm-significant primary outcome (every minimum Holm $p > 0.10$; full estimates in \texttt{data/engine\_results.json}). Repeating the counterfactual at the Top-104 direct-acceptance cutoff mirrors the Top-100 findings, with paired points explaining over 60\% of observed gains and null residuals throughout (Table~\ref{tab:simulator}, Panel~C).
+
+\section{Limitations and Archival Verification}\label{sec:limits}
+
+Several institutional and data constraints bound our conclusions and identify verification tasks for future archival work:
+
+\begin{enumerate}
+\item \textbf{Sign-in records in Design~2.} Uniform admission rates across top-four slots validate the random-draw mechanism in the Official Grand Slam Rule Book \citep{itf2026grandslam}, and the rulebook's ``withdrawals + 2'' expansion clause accounts for high-withdrawal strata admitting slot~5 or lower (\SlotGeFiveTotal{} total deep-slot admissions). However, historical tournament sign-in and draw-order sheets are not publicly archived, so we cannot directly observe which losers remained on site. Slight age imbalances in Design~2 likely reflect sign-in selection.
+\item \textbf{Archive gaps and entry tags.} In the mirror archive, \UntaggedInMdTotal{} Q3 losers (\UntaggedInMdWta{} on the WTA) appear in the main draw without an \texttt{LL} tag; our strict-tag sensitivity check confirms this does not drive results, though hand-checking historical draw sheets would sharpen WTA entry tags. In addition, WTA 2014 Wimbledon qualifying is missing, WTA 2014 Australian and French Open qualifying are incomplete, and qualifying serve statistics are absent in 2009, 2016, and 2017 (plus 2015 WTA).
+\item \textbf{Fixed-schedule and best-$N$ ranking approximation.} While our counterfactual removes lucky-loser point double-counting, equation~\eqref{eq:sim} still adds net Grand Slam points directly to weekly totals without modeling best-$N$ tournament replacement rules or endogenous schedule upgrades. Ignoring best-$N$ displacement slightly overstates the mechanical share, whereas holding schedules fixed places any rank-unlocked entry gains inside the residual.
+\item \textbf{Scope, power, and unobserved net finances.} Clean-sample screens exclude March 2018--August 2021 (for 24-month COVID overlap), so estimates describe pre- and post-pandemic tours. Our primary window was chosen on Elo balance, Year-1 Top-100 is a secondary outcome, and Holm corrections apply within each design and window. Finally, although Grand Slam payout schedules are public, the archive omits individual travel, coaching, and net income records, so we observe reduced-form career outcomes rather than balance-sheet liquidity.
+\end{enumerate}
+
+\section{Conclusion}\label{sec:conclusion}
+
+Winning a close Grand Slam qualifying final raises a player's ranking in the short run, yet leaves no detectable lasting mark on two-year career survival, Year-2 Top-100 standing, or match-level skill in our balanced primary design. Across designs and windows, no unadjusted primary outcome survives Holm correction, and full-span deciding-set pairs bound two-year career survival within $\pm 4$ percentage points of zero. The short-run Year-1 Top-100 bump is real but transient: paired main-draw points generate a reliably positive mechanical increment driven by deeper tournament runs, explaining the entire gap between WTA and ATP short-run surges before fading as those points roll off the 52-week calendar. Wide residual intervals still leave room for modest non-mechanical Year-1 effects, and corroborating evidence from the lucky-loser lottery and point-free Wimbledon 2022 points in the same bounded-null direction.
+
+The methodological lesson extends beyond professional tennis to any competitive arena governed by rolling points-based rankings, including golf tours, esports circuits, and academic citation metrics. Whenever an entry threshold awards points that directly feed the outcome index, quasi-random breaks create mechanical rank jumps by construction. Pairing natural experiments with explicit schedule counterfactuals, equivalence tests, and minimum detectable effects prevents accounting artifacts from being mistaken for durable human-capital or career-persistence gains.
+
+\section*{Data and Code Availability}
+
+\paragraph{Source data and attribution.} Match and ranking records were compiled by Jeff Sackmann / Tennis Abstract in \texttt{tennis\_atp} and \texttt{tennis\_wta} (originally on GitHub and subsequently made private) under CC BY-NC-SA 4.0 \citep{sackmann_atp,sackmann_wta,ccbyncsa4}. This study uses the public mirror at \url{https://github.com/Aneeshers/tennis-sackmann-archive}, pinned at commit \texttt{\SackmannShaShort}. Full input SHA-256 checksums are recorded in \texttt{data/MANIFEST.json} and \texttt{data/expected\_input\_hashes.json}.
+
+\paragraph{Changes made and derived-data license.} Pursuant to Section~3(a)(1)(B) of CC BY-NC-SA 4.0, we modified the source records to construct Grand Slam Q3 matched-pair and lucky-loser panels, point shares, leak-free all-level Elo ratings, career outcomes, and 52-week ranking-point counterfactuals. Released aggregate files (\texttt{data/engine\_results.json}, \texttt{data/power.json}, \texttt{data/slot\_audit.json}), tables, and figures are adapted material released under CC BY-NC-SA 4.0 (\texttt{LICENSE-DATA}); reuse requires attribution to Jeff Sackmann / Tennis Abstract and this paper, non-commercial use, and the same license.
+
+\paragraph{Journal licensing note.} Because CC BY-NC-SA 4.0 carries NonCommercial and ShareAlike terms, derived tables and figures cannot be published under CC BY or an exclusive commercial transfer without a publisher carveout or rights-holder permission (not yet obtained). SSRN distribution is non-exclusive and compatible with CC BY-NC-SA 4.0.
+
+\paragraph{Code and reproducibility.} Analysis code is MIT-licensed (\texttt{LICENSE}) and published at \url{https://github.com/sorukumar/gs-q3-paycheck-rd}. Running \texttt{src/01\_q3\_engine.py} verifies all input checksums and regenerates every table, figure, and macro in \texttt{paper/numbers.tex} (retaining legacy JSON keys \texttt{arm2\_q3\_itt} for Design~1 and \texttt{arm1\_lottery} for Design~2 for backward compatibility); \texttt{verify.sh} validates macro parity, output checksums, and writing-hygiene checks.
+
+\section*{Declarations}
+
+\paragraph{Funding.} The author received no specific funding for this work.
+
+\paragraph{Competing interests.} The author declares no competing interests.
+
+\paragraph{Use of Artificial Intelligence.} During the preparation of this work, the author used generative AI coding and editorial assistants (Claude and Gemini) to assist with Python pipeline refactoring, LaTeX formatting, and prose editing. After using these tools, the author reviewed, verified, and audited all data, code, statistical outputs, citations, and text, and takes full responsibility for the entire content of this working paper.
+
+\section*{Acknowledgments}
+
+The author thanks Jeff Sackmann for compiling and maintaining the ATP and WTA match and ranking archives on which this study depends.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

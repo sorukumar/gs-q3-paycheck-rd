@@ -1,0 +1,80 @@
+{
+  "Design2_LL_Lottery_Clean": {
+    "P1_active_24m": {
+      "n": 248,
+      "ctrl_mean": 0.8903,
+      "se_pid": 0.037,
+      "mde_80": 0.1037
+    },
+    "P2_log_pts_24m": {
+      "n": 252,
+      "ctrl_mean": 5.3377,
+      "se_pid": 0.1904,
+      "mde_80": 0.5336
+    },
+    "P3_top100_yr2": {
+      "n": 215,
+      "ctrl_mean": 0.4122,
+      "se_pid": 0.0682,
+      "mde_80": 0.1911
+    },
+    "P4_elo_adj_win_12m": {
+      "n": 263,
+      "ctrl_mean": -0.0302,
+      "se_pid": 0.0175,
+      "mde_80": 0.049
+    }
+  },
+  "Design1_PtShare2.5_Clean": {
+    "P1_active_24m": {
+      "n": 364,
+      "ctrl_mean": 0.8791,
+      "se_pid": 0.0335,
+      "mde_80": 0.0938
+    },
+    "P2_log_pts_24m": {
+      "n": 390,
+      "ctrl_mean": 5.2866,
+      "se_pid": 0.1804,
+      "mde_80": 0.5055
+    },
+    "P3_top100_yr2": {
+      "n": 340,
+      "ctrl_mean": 0.3765,
+      "se_pid": 0.0516,
+      "mde_80": 0.1447
+    },
+    "P4_elo_adj_win_12m": {
+      "n": 446,
+      "ctrl_mean": -0.0039,
+      "se_pid": 0.0121,
+      "mde_80": 0.0338
+    }
+  },
+  "Design1_Decider2g_2009_2024": {
+    "P1_active_24m": {
+      "n": 410,
+      "ctrl_mean": 0.9122,
+      "se_pid": 0.0281,
+      "mde_80": 0.0788
+    },
+    "P2_log_pts_24m": {
+      "n": 424,
+      "ctrl_mean": 5.3897,
+      "se_pid": 0.1601,
+      "mde_80": 0.4487
+    },
+    "P3_top100_yr2": {
+      "n": 384,
+      "ctrl_mean": 0.3646,
+      "se_pid": 0.0458,
+      "mde_80": 0.1284
+    },
+    "P4_elo_adj_win_12m": {
+      "n": 458,
+      "ctrl_mean": -0.0089,
+      "se_pid": 0.0126,
+      "mde_80": 0.0352
+    }
+  }
+}

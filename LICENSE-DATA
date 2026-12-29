@@ -1,0 +1,11 @@
+Data Derivative License: Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)
+
+All derived summary tables, JSON outputs (`data/engine_results.json`, `data/power.json`, `data/slot_audit.json`),
+and figures/tables in this package that incorporate historical ATP/WTA match and ranking records compiled by
+Jeff Sackmann (Tennis Abstract) are licensed under CC BY-NC-SA 4.0.
+
+Attribution: Jeff Sackmann / Tennis Abstract (`tennis_atp`, `tennis_wta`), mirrored at
+https://github.com/Aneeshers/tennis-sackmann-archive (commit 83733587353df8a41f2fd4f516147d5aa83f5a8d).
+Changes made: Constructed Grand Slam Q3 matched-pair and lucky-loser lottery panels, leak-free all-level
+Elo ratings, and 52-week ranking-point counterfactual simulations.
+Full license text: https://creativecommons.org/licenses/by-nc-sa/4.0/

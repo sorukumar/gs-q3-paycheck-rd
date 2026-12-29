@@ -1,0 +1,38 @@
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.2pt}
+\caption{Primary persistence and skill outcomes (P1--P4) across identification designs and windows with unadjusted Monte Carlo randomization-inference ($10{,}000$ permutations) and Holm FWER $p$-values.}
+\label{tab:primaries}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Outcome & $N$ & Ctrl & Est. & 95\% CI & $p_{\text{RI}}$ & $p_{\text{Holm}}$ & MDE \\
+\midrule
+\multicolumn{8}{l}{\textbf{Panel A: Design 1 Primary --- 2.5\% Point-Share Matched Pairs (Clean)}} \\
+P1: Active at 24m (pp) & 364 & 87.9 & $+$2.7 & [$-$3.8, $+$9.3] & 0.519 & 1.000 & 9.4 \\
+P2: Log Points at 24m & 390 & 5.29 & $+$0.14 & [$-$0.22, $+$0.49] & 0.435 & 1.000 & 0.51 \\
+P3: Top-100 Yr 2 (pp) & 340 & 37.6 & $-$2.4 & [$-$12.5, $+$7.8] & 0.731 & 1.000 & 14.5 \\
+P4: Elo-Adj Win 12m (pp) & 446 & $-$0.4 & $+$0.3 & [$-$2.0, $+$2.7] & 0.783 & 1.000 & 3.4 \\
+\midrule
+\multicolumn{8}{l}{\textbf{Panel B: Design 1 Precision --- Decider $\le 2$g Matched Pairs (2009--2024 Clean)}} \\
+P1: Active at 24m (pp) & 410 & 91.2 & $+$0.5 & [$-$5.0, $+$6.0] & 1.000 & 1.000 & 7.9 \\
+P2: Log Points at 24m & 424 & 5.39 & $+$0.17 & [$-$0.15, $+$0.48] & 0.285 & 0.774 & 0.45 \\
+P3: Top-100 Yr 2 (pp) & 384 & 36.5 & $+$5.7 & [$-$3.3, $+$14.7] & 0.258 & 0.774 & 12.8 \\
+P4: Elo-Adj Win 12m (pp) & 458 & $-$0.9 & $+$1.6 & [$-$0.9, $+$4.1] & 0.186 & 0.743 & 3.5 \\
+\midrule
+\multicolumn{8}{l}{\textbf{Panel C: Design 1 Full-Span --- Decider $\le 2$g Matched Pairs (All Clean Seasons)}} \\
+P1: Active at 24m (pp) & 816 & 90.9 & $+$0.0 & [$-$4.0, $+$4.0] & 1.000 & 1.000 & 5.7 \\
+P2: Log Points at 24m & 830 & 5.20 & $+$0.11 & [$-$0.11, $+$0.33] & 0.337 & 0.675 & 0.32 \\
+P3: Top-100 Yr 2 (pp) & 760 & 37.1 & $+$5.5 & [$-$1.1, $+$12.1] & 0.127 & 0.381 & 9.4 \\
+P4: Elo-Adj Win 12m (pp) & 854 & $-$0.9 & $+$1.8 & [$-$0.0, $+$3.6] & 0.043 & 0.174 & 2.6 \\
+\midrule
+\multicolumn{8}{l}{\textbf{Panel D: Design 2 Corroboration --- Top-4 Lucky-Loser Lottery (Clean)}} \\
+P1: Active at 24m (pp) & 248 & 89.0 & $+$4.2 & [$-$3.0, $+$11.5] & 0.353 & 0.706 & 10.4 \\
+P2: Log Points at 24m & 252 & 5.34 & $+$0.47 & [$+$0.10, $+$0.84] & 0.029 & 0.114 & 0.53 \\
+P3: Top-100 Yr 2 (pp) & 215 & 41.2 & $+$7.3 & [$-$6.0, $+$20.7] & 0.363 & 0.706 & 19.1 \\
+P4: Elo-Adj Win 12m (pp) & 263 & $-$3.0 & $+$2.7 & [$-$0.8, $+$6.1] & 0.108 & 0.325 & 4.9 \\
+\bottomrule
+\end{tabular}
+\par\vspace{3pt}
+\parbox{0.96\textwidth}{\scriptsize Note: Binary outcomes and win rates scaled to percentage points (pp); P2 is in $\ln(1+\text{points})$. Standard errors clustered by player; RI uses 10,000 within-stratum permutations with $p=(b+1)/(N+1)$ and Holm step-down across P1--P4 within each panel. No unadjusted primary outcome survives Holm correction in any panel. After within-pair covariate adjustment for log 52-week lagged rank and pre-Q3 Elo, Panel~C yields a positive P4 estimate ($\PFourDecFullAdj$~pp, 95\% CI $[\PFourDecFullAdjLo, \PFourDecFullAdjHi]$, approximate $p_{\text{RI}} = \PFourDecFullAdjP$, Holm $p = \PFourDecFullAdjHolm$), while Panel~A remains null ($\PFourPrimaryAdj$~pp, approximate $p_{\text{RI}} = \PFourPrimaryAdjP$).}
+\end{table}
